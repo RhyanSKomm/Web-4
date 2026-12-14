@@ -31,7 +31,7 @@ class FormaPagamentoController extends Controller
     {
         $forma_pagamento = $request->id == 0 ? new FormaPagamento() : FormaPagamento::findOrFail($request->id);
         if ($forma_pagamento->exists && $request->numero_parcelas < $forma_pagamento->itens()->count()) {
-            return back()->withErrors(['numero_parcelas' => 'Remova as parcelas excedentes antes de diminuir o n�mero de parcelas.'])->withInput();
+            return back()->withErrors(['numero_parcelas' => 'Remova as parcelas excedentes antes de diminuir o número de parcelas.'])->withInput();
         }
         $forma_pagamento->descricao = $request->descricao;
         $forma_pagamento->numero_parcelas = $request->numero_parcelas;
@@ -49,13 +49,13 @@ class FormaPagamentoController extends Controller
     {
         $forma_pagamento = FormaPagamento::findOrFail($id);
         if (Compra::where('forma_pagamento_id', $id)->exists() || Venda::where('forma_pagamento_id', $id)->exists()) {
-            return back()->with('erro', 'Essa forma de pagamento j� est� vinculada a uma compra ou venda.');
+            return back()->with('erro', 'Essa forma de pagamento já está vinculada a uma compra ou venda.');
         }
         DB::transaction(function () use ($forma_pagamento) {
             $forma_pagamento->itens()->delete();
             $forma_pagamento->delete();
         });
-        return redirect('forma_pagamento/listar')->with('sucesso', 'Forma de pagamento exclu�da.');
+        return redirect('forma_pagamento/listar')->with('sucesso', 'Forma de pagamento excluída.');
     }
 
     function parcelas($id)
@@ -82,10 +82,10 @@ class FormaPagamentoController extends Controller
         $item = $request->id == 0 ? new FormaPagamentoItem() : FormaPagamentoItem::where('forma_pagamento_id', $forma_pagamento->id)->findOrFail($request->id);
         $consulta = $forma_pagamento->itens()->where('id', '!=', $item->id ?? 0);
         if ($consulta->count() >= $forma_pagamento->numero_parcelas) {
-            return back()->withErrors(['porcentagem' => 'O n�mero de parcelas informado j� foi atingido.'])->withInput();
+            return back()->withErrors(['porcentagem' => 'O número de parcelas informado já foi atingido.'])->withInput();
         }
         if (round($consulta->sum('porcentagem') + $request->porcentagem, 2) > 100) {
-            return back()->withErrors(['porcentagem' => 'A soma das parcelas nao pode ultrapassar 100%.'])->withInput();
+            return back()->withErrors(['porcentagem' => 'A soma das parcelas não pode ultrapassar 100%.'])->withInput();
         }
         $item->forma_pagamento_id = $forma_pagamento->id;
         $item->porcentagem = $request->porcentagem;
@@ -99,6 +99,6 @@ class FormaPagamentoController extends Controller
         $item = FormaPagamentoItem::findOrFail($id);
         $forma_id = $item->forma_pagamento_id;
         $item->delete();
-        return redirect('forma_pagamento/parcelas/'.$forma_id)->with('sucesso', 'Parcela exclu�da.');
+        return redirect('forma_pagamento/parcelas/'.$forma_id)->with('sucesso', 'Parcela excluída.');
     }
 }

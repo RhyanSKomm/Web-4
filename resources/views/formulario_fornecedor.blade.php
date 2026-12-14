@@ -37,7 +37,7 @@
             </div>
 
             <div class="col mb-3">
-                <label for="endereco" class="form-label">Endere�o</label>
+                <label for="endereco" class="form-label">Endereço</label>
                 <input type="text" class="form-control"
                     id="endereco" name="endereco"
                     value="{{ old('endereco', $fornecedor->endereco) }}">

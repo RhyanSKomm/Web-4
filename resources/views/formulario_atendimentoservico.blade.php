@@ -43,7 +43,7 @@
                 <input type="hidden" id="id" name="id" value='{{$atendimento_servico->id}}'>
 
             <div class="col mb-3">
-                <label for="servico_id" class="form-label">Servi�o</label>
+                <label for="servico_id" class="form-label">Serviço</label>
                 <select class='form-select' name="servico_id" id="servico_id">
                     @foreach($servicos as $servico)
                         <option {{$servico->id==$atendimento_servico->servico_id ? 'selected': ''}} value="{{$servico->id}}">{{$servico->descricao}} - R$ {{$servico->valor}}</option>
@@ -51,7 +51,7 @@
                 </select>
             </div>
             <div class="col mb-3">
-                <label for="id" class="form-label">Observa�ao</label>
+                <label for="id" class="form-label">Observação</label>
                 <input type="text" class="form-control" id="observacao" name="observacao" value="{{$atendimento_servico->observacao}}"
                 >
             </div>
@@ -60,13 +60,13 @@
         <button type="submit" class="btn btn-primary">Salvar</button>
       </form>
       <div class='border border-success p-3 mt-3'>
-      <h2>Servi�os</h2>  
+      <h2>Serviços</h2>  
       <table class='table table-bordered table-striped table-hover' >
         <thead>
             <tr>
-                <th>Servi�o</th>
+                <th>Serviço</th>
                 <th>Valor</th>
-                <th>Observa�ao</th>
+                <th>Observação</th>
                 <th>Editar</th>
                 <th>Excluir</th>
             </tr>

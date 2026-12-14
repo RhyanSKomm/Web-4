@@ -13,7 +13,7 @@
             <div class="col-md-6 mb-3"><label class="form-label" for="documento">Documento</label><input class="form-control" id="documento" name="documento" value="{{ old('documento', $cliente->documento) }}"></div>
             <div class="col-md-6 mb-3"><label class="form-label" for="email">E-mail</label><input type="email" class="form-control" id="email" name="email" value="{{ old('email', $cliente->email) }}"></div>
             <div class="col-md-6 mb-3"><label class="form-label" for="telefone">Telefone</label><input class="form-control" id="telefone" name="telefone" value="{{ old('telefone', $cliente->telefone) }}"></div>
-            <div class="col-md-8 mb-3"><label class="form-label" for="endereco">Endere�o</label><input class="form-control" id="endereco" name="endereco" value="{{ old('endereco', $cliente->endereco) }}"></div>
+            <div class="col-md-8 mb-3"><label class="form-label" for="endereco">Endereço</label><input class="form-control" id="endereco" name="endereco" value="{{ old('endereco', $cliente->endereco) }}"></div>
             <div class="col-md-4 mb-3">
                 <label class="form-label" for="categoria_id">Categoria</label>
                 <select class="form-select" name="categoria_id" id="categoria_id">
@@ -24,7 +24,7 @@
                 </select>
             </div>
         </div>
-        <div class="mb-3"><label class="form-label" for="arquivo">Foto (opcional, at� 2 MB)</label><input class="form-control" type="file" id="arquivo" name="arquivo" accept="image/*"></div>
+        <div class="mb-3"><label class="form-label" for="arquivo">Foto (opcional, até 2 MB)</label><input class="form-control" type="file" id="arquivo" name="arquivo" accept="image/*"></div>
         <button class="btn btn-primary" type="submit">Salvar</button>
         <a class="btn btn-secondary" href="{{ url('cliente/listar') }}">Voltar</a>
     </form>

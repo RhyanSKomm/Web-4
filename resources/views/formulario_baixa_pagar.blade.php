@@ -5,7 +5,7 @@
     <p><strong>Documento:</strong> {{ $conta->documento }} | <strong>Fornecedor:</strong> {{ $conta->fornecedor->nome }}</p>
     <p><strong>Valor:</strong> R$ {{ number_format($conta->valor, 2, ',', '.') }} | <strong>Vencimento:</strong> {{ $conta->data_vencimento->format('d/m/Y') }}</p>
     @if ($conta->data_pagamento)
-        <div class="alert alert-info">Essa conta j� foi paga em {{ $conta->data_pagamento->format('d/m/Y') }}.</div>
+        <div class="alert alert-info">Essa conta já foi paga em {{ $conta->data_pagamento->format('d/m/Y') }}.</div>
     @else
         <form method="POST" action="{{ url('conta_pagar/baixar') }}">
             @csrf

@@ -23,16 +23,16 @@ class FormaPagamentoItemRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'forma_pagamento_id.exists' => 'Forma de pagamento inv�lida.',
+            'forma_pagamento_id.exists' => 'Forma de pagamento inválida.',
             'porcentagem.required' => 'Informe a porcentagem da parcela.',
-            'porcentagem.numeric' => 'A porcentagem deve ser um n�mero.',
+            'porcentagem.numeric' => 'A porcentagem deve ser um número.',
             'porcentagem.min' => 'A porcentagem deve ser maior que zero.',
-            'porcentagem.max' => 'A porcentagem nao pode ultrapassar 100%.',
-            'porcentagem.decimal' => 'Use no m�ximo duas casas decimais na porcentagem.',
+            'porcentagem.max' => 'A porcentagem não pode ultrapassar 100%.',
+            'porcentagem.decimal' => 'Use no máximo duas casas decimais na porcentagem.',
             'dia.required' => 'Informe o prazo em dias.',
-            'dia.integer' => 'O prazo deve ser um n�mero inteiro de dias.',
-            'dia.min' => 'O prazo nao pode ser negativo.',
-            'dia.max' => 'O prazo informado � muito grande.',
+            'dia.integer' => 'O prazo deve ser um número inteiro de dias.',
+            'dia.min' => 'O prazo não pode ser negativo.',
+            'dia.max' => 'O prazo informado é muito grande.',
         ];
     }
 }

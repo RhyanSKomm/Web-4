@@ -5,7 +5,7 @@
     <a class="btn btn-primary mb-3" href="{{ url('forma_pagamento/novo') }}">Nova Forma de Pagamento</a>
     <div class="table-responsive">
         <table class="table table-bordered table-striped">
-            <thead><tr><th>ID</th><th>Descri�ao</th><th>Parcelas</th><th>Configura�ao</th><th>A�oes</th></tr></thead>
+            <thead><tr><th>ID</th><th>Descrição</th><th>Parcelas</th><th>Configuração</th><th>Ações</th></tr></thead>
             <tbody>
                 @forelse ($formas_pagamento as $forma_pagamento)
                     <tr>

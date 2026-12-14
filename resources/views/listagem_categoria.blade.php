@@ -11,7 +11,7 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Descri�ao</th>
+                <th>Descrição</th>
                 <th>Margem de lucro</th>
                 <th>Editar</th>
                 <th>Excluir</th>

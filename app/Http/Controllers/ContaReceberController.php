@@ -36,7 +36,7 @@ class ContaReceberController extends Controller
             'data_pagamento' => ['required', 'date'],
         ], [
             'data_pagamento.required' => 'Informe a data do pagamento.',
-            'data_pagamento.date' => 'Informe uma data de pagamento v�lida.',
+            'data_pagamento.date' => 'Informe uma data de pagamento válida.',
         ]);
         $alterada = DB::transaction(function () use ($request) {
             $conta = ContaReceber::findOrFail($request->id);
@@ -48,7 +48,7 @@ class ContaReceberController extends Controller
             $conta->save();
             return true;
         });
-        return redirect('conta_receber/listar')->with($alterada ? 'sucesso' : 'aviso', $alterada ? 'Pagamento registrado.' : 'Essa conta j� estava paga.');
+        return redirect('conta_receber/listar')->with($alterada ? 'sucesso' : 'aviso', $alterada ? 'Pagamento registrado.' : 'Essa conta já estava paga.');
     }
     function dadosRelatorio(Request $request)
     {
@@ -61,10 +61,10 @@ class ContaReceberController extends Controller
             'data_fim' => ['required', 'date', 'after_or_equal:data_inicio'],
         ], [
             'data_inicio.required' => 'Informe a data inicial das vendas.',
-            'data_inicio.date' => 'Data inicial inv�lida.',
+            'data_inicio.date' => 'Data inicial inválida.',
             'data_fim.required' => 'Informe a data final das vendas.',
-            'data_fim.date' => 'Data final inv�lida.',
-            'data_fim.after_or_equal' => 'A data final deve ser igual ou posterior � inicial.',
+            'data_fim.date' => 'Data final inválida.',
+            'data_fim.after_or_equal' => 'A data final deve ser igual ou posterior à inicial.',
         ]);
         $data_inicio = $request->data_inicio;
         $data_fim = $request->data_fim;

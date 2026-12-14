@@ -72,7 +72,7 @@ class ProdutoController extends Controller
     {
         $produto = Produto::findOrFail($id);
         if (CompraItem::where('produto_id', $id)->exists() || VendaItem::where('produto_id', $id)->exists()) {
-            return back()->with('erro', 'Esse produto est� vinculado a uma compra ou venda.');
+            return back()->with('erro', 'Esse produto está vinculado a uma compra ou venda.');
         }
         $produto->delete();
 

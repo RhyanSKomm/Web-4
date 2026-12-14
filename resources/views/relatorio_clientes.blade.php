@@ -30,7 +30,7 @@
             </p>
             <p>ID: <strong>{{$cliente->id}}</strong></p>
             <p>Nome: <strong>{{$cliente->nome}}</strong></p>
-            <p>Endere�o: <strong>{{$cliente->endereco}}</strong></p>
+            <p>Endereço: <strong>{{$cliente->endereco}}</strong></p>
             <p>Telefone: <strong>{{$cliente->telefone}}</strong></p>
             <p>E-mail: <strong>{{$cliente->email}}</strong></p>
             <p>Categoria: <strong>{{$cliente->categoria->descricao}}</strong></p>

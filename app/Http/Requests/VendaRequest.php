@@ -24,13 +24,13 @@ class VendaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'documento.required' => 'O documento � obrigat�rio.',
+            'documento.required' => 'O documento é obrigatório.',
             'cliente_id.required' => 'Selecione um cliente.',
-            'cliente_id.exists' => 'Selecione um cliente v�lido.',
-            'data.required' => 'Informe a data da opera�ao.',
-            'data.date' => 'Informe uma data v�lida.',
+            'cliente_id.exists' => 'Selecione um cliente válido.',
+            'data.required' => 'Informe a data da operação.',
+            'data.date' => 'Informe uma data válida.',
             'forma_pagamento_id.required' => 'Selecione uma forma de pagamento.',
-            'forma_pagamento_id.exists' => 'Forma de pagamento inv�lida.',
+            'forma_pagamento_id.exists' => 'Forma de pagamento inválida.',
         ];
     }
 }

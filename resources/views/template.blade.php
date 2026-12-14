@@ -39,7 +39,7 @@
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="{{ url('conta_pagar/listar') }}">Contas a pagar</a></li>
                                 <li><a class="dropdown-item" href="{{ url('conta_receber/listar') }}">Contas a receber</a></li>
-                                <li><a class="dropdown-item" href="{{ url('conta_receber/relatorio') }}">Relat�rio de contas a receber</a></li>
+                                <li><a class="dropdown-item" href="{{ url('conta_receber/relatorio') }}">Relatório de contas a receber</a></li>
                             </ul>
                         </li>
                     @endauth
@@ -53,7 +53,7 @@
                 @endauth
                 @guest
                     <a class="btn btn-outline-light btn-sm me-2" href="{{ url('login') }}">Entrar</a>
-                    <a class="btn btn-light btn-sm" href="{{ url('register') }}">Criar usu�rio</a>
+                    <a class="btn btn-light btn-sm" href="{{ url('register') }}">Criar usuário</a>
                 @endguest
             </div>
         </div>

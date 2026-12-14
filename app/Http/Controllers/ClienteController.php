@@ -68,14 +68,14 @@ class ClienteController extends Controller
     {
         $cliente = Cliente::findOrFail($id);
         if (Venda::where('cliente_id', $id)->exists() || Atendimento::where('cliente_id', $id)->exists()) {
-            return back()->with('erro', 'Esse cliente est� vinculado a uma opera�ao e nao pode ser exclu�do.');
+            return back()->with('erro', 'Esse cliente está vinculado a uma operação e não pode ser excluído.');
         }
         $foto = $cliente->foto;
         $cliente->delete();
         if ($foto != '') {
             Storage::disk('public')->delete('fotos/'.$foto);
         }
-        return redirect('cliente/listar')->with('sucesso', 'Cliente exclu�do.');
+        return redirect('cliente/listar')->with('sucesso', 'Cliente excluído.');
     }
 
     function foto($id)

@@ -5,7 +5,7 @@
     <a class="btn btn-primary mb-3" href="{{ url('cliente/novo') }}">Novo Cliente</a>
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-sm">
-            <thead><tr><th>ID</th><th>Nome</th><th>Documento</th><th>E-mail</th><th>Endere�o</th><th>Telefone</th><th>A�oes</th></tr></thead>
+            <thead><tr><th>ID</th><th>Nome</th><th>Documento</th><th>E-mail</th><th>Endereço</th><th>Telefone</th><th>Ações</th></tr></thead>
             <tbody>
                 @forelse ($clientes as $cliente)
                     <tr>

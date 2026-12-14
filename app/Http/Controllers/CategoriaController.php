@@ -38,7 +38,7 @@ class CategoriaController extends Controller
                 $produto->save();
             }
         });
-        return redirect('categoria/listar')->with('sucesso', 'Categoria salva e pre�os dos produtos atualizados.');
+        return redirect('categoria/listar')->with('sucesso', 'Categoria salva e preços dos produtos atualizados.');
     }
 
     function editar($id)
@@ -51,9 +51,9 @@ class CategoriaController extends Controller
     {
         $categoria = Categoria::findOrFail($id);
         if (Produto::where('categoria_id', $id)->exists() || Cliente::where('categoria_id', $id)->exists()) {
-            return back()->with('erro', 'Essa categoria est� vinculada a produtos ou clientes.');
+            return back()->with('erro', 'Essa categoria está vinculada a produtos ou clientes.');
         }
         $categoria->delete();
-        return redirect('categoria/listar')->with('sucesso', 'Categoria exclu�da.');
+        return redirect('categoria/listar')->with('sucesso', 'Categoria excluída.');
     }
 }

@@ -11,7 +11,7 @@
                 <th>Data</th>
                 <th>Valor</th>
                 <th>Documento</th>
-                <th>Servi�os</th>
+                <th>Serviços</th>
                 <th>Editar</th>
                 <th>Excluir</th>
             </tr>

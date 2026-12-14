@@ -1,8 +1,8 @@
 @extends('template')
 
 @section('conteudo')
-    <h1>Parcelas - {{ $forma_pagamento->descricao }}</h1>
-    <p>Informe a porcentagem e o prazo de cada parcela. O prazo � contado em dias ap�s a data da compra ou venda; zero significa pagamento no mesmo dia.</p>
+    <h1>Parcelas — {{ $forma_pagamento->descricao }}</h1>
+    <p>Informe a porcentagem e o prazo de cada parcela. O prazo é contado em dias após a data da compra ou venda; zero significa pagamento no mesmo dia.</p>
     @php
         $total_porcentagem = round($forma_pagamento->itens->sum('porcentagem'), 2);
         $configurada = $forma_pagamento->itens->count() == $forma_pagamento->numero_parcelas && $total_porcentagem == 100;
@@ -10,7 +10,7 @@
     <div class="alert {{ $configurada ? 'alert-success' : 'alert-warning' }}">
         {{ $forma_pagamento->itens->count() }} de {{ $forma_pagamento->numero_parcelas }} parcela(s) cadastrada(s).
         Total: {{ number_format($total_porcentagem, 2, ',', '.') }}%.
-        {{ $configurada ? 'Forma de pagamento pronta para uso.' : 'Complete o n�mero de parcelas e a soma de 100% para usar nas opera�oes.' }}
+        {{ $configurada ? 'Forma de pagamento pronta para uso.' : 'Complete o número de parcelas e a soma de 100% para usar nas operações.' }}
     </div>
     <form class="border rounded p-3 mb-3" method="POST" action="{{ url('forma_pagamento/parcela/salvar') }}">
         @csrf
@@ -26,13 +26,13 @@
                 <input class="form-control" type="number" step="1" min="0" name="dia" id="dia" value="{{ old('dia', $item->dia) }}">
             </div>
         </div>
-        <button class="btn btn-primary" type="submit">{{ $item->id ? 'Salvar altera�ao' : 'Adicionar parcela' }}</button>
+        <button class="btn btn-primary" type="submit">{{ $item->id ? 'Salvar alteração' : 'Adicionar parcela' }}</button>
         @if ($item->id)
-            <a class="btn btn-secondary" href="{{ url('forma_pagamento/parcelas/'.$forma_pagamento->id) }}">Cancelar edi�ao</a>
+            <a class="btn btn-secondary" href="{{ url('forma_pagamento/parcelas/'.$forma_pagamento->id) }}">Cancelar edição</a>
         @endif
     </form>
     <table class="table table-bordered table-striped">
-        <thead><tr><th>Porcentagem</th><th>Prazo em dias</th><th>A�oes</th></tr></thead>
+        <thead><tr><th>Porcentagem</th><th>Prazo em dias</th><th>Ações</th></tr></thead>
         <tbody>
             @foreach ($forma_pagamento->itens->sortBy('dia') as $parcela)
                 <tr>

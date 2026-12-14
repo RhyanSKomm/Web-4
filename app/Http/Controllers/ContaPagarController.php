@@ -36,7 +36,7 @@ class ContaPagarController extends Controller
             'data_pagamento' => ['required', 'date'],
         ], [
             'data_pagamento.required' => 'Informe a data do pagamento.',
-            'data_pagamento.date' => 'Informe uma data de pagamento v�lida.',
+            'data_pagamento.date' => 'Informe uma data de pagamento válida.',
         ]);
         $alterada = DB::transaction(function () use ($request) {
             $conta = ContaPagar::findOrFail($request->id);
@@ -48,7 +48,7 @@ class ContaPagarController extends Controller
             $conta->save();
             return true;
         });
-        return redirect('conta_pagar/listar')->with($alterada ? 'sucesso' : 'aviso', $alterada ? 'Pagamento registrado.' : 'Essa conta j� estava paga.');
+        return redirect('conta_pagar/listar')->with($alterada ? 'sucesso' : 'aviso', $alterada ? 'Pagamento registrado.' : 'Essa conta já estava paga.');
     }
     
 }

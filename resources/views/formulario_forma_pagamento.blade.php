@@ -14,14 +14,14 @@
             </div>
 
             <div class="col mb-3">
-                <label for="descricao" class="form-label">Descri�ao</label>
+                <label for="descricao" class="form-label">Descrição</label>
                 <input type="text" class="form-control"
                     id="descricao" name="descricao"
                     value="{{ old('descricao', $forma_pagamento->descricao) }}">
             </div>
 
             <div class="col mb-3">
-                <label for="numero_parcelas" class="form-label">N�mero de parcelas</label>
+                <label for="numero_parcelas" class="form-label">Número de parcelas</label>
                 <input type="number" class="form-control"
                     id="numero_parcelas" name="numero_parcelas"
                     min="1" step="1"

@@ -34,7 +34,7 @@ class ComprasVendasTest extends TestCase
     protected function beforeRefreshingDatabase()
     {
         if (config('database.connections.sqlite.database') !== ':memory:') {
-            throw new \RuntimeException('Os testes devem usar SQLite em mem�ria.');
+            throw new \RuntimeException('Os testes devem usar SQLite em memória.');
         }
     }
 
@@ -174,7 +174,7 @@ class ComprasVendasTest extends TestCase
 
     public function test_configuracao_de_parcelas_e_edicao_dos_itens(): void
     {
-        $this->post('/forma_pagamento/salvar', ['id' => 0, 'descricao' => 'A vista', 'numero_parcelas' => 1])->assertSessionHasNoErrors();
+        $this->post('/forma_pagamento/salvar', ['id' => 0, 'descricao' => 'À vista', 'numero_parcelas' => 1])->assertSessionHasNoErrors();
         $forma = FormaPagamento::latest('id')->first();
         $this->post('/forma_pagamento/parcela/salvar', ['id' => 0, 'forma_pagamento_id' => $forma->id, 'porcentagem' => 100, 'dia' => 0])->assertSessionHasNoErrors();
         $this->get('/forma_pagamento/parcelas/'.$forma->id)->assertOk()->assertSee('pronta para uso');

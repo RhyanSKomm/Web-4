@@ -14,12 +14,12 @@
     </style>
 </head>
 <body>
-    <h1>Relat�rio de contas a receber</h1>
-    <p>Vendas de {{ date('d/m/Y', strtotime($data_inicio)) }} at� {{ date('d/m/Y', strtotime($data_fim)) }}.</p>
-    <p>Nao pagos vencidos: <strong>R$ {{ number_format($vencidos, 2, ',', '.') }}</strong></p>
-    <p>Nao pagos a vencer: <strong>R$ {{ number_format($a_vencer, 2, ',', '.') }}</strong></p>
+    <h1>Relatório de contas a receber</h1>
+    <p>Vendas de {{ date('d/m/Y', strtotime($data_inicio)) }} até {{ date('d/m/Y', strtotime($data_fim)) }}.</p>
+    <p>Não pagos vencidos: <strong>R$ {{ number_format($vencidos, 2, ',', '.') }}</strong></p>
+    <p>Não pagos a vencer: <strong>R$ {{ number_format($a_vencer, 2, ',', '.') }}</strong></p>
     <p>Pagos: <strong>R$ {{ number_format($pagos, 2, ',', '.') }}</strong></p>
     @include('tabela_relatorio_contas')
-    <p><strong>Total do per�odo: R$ {{ number_format($vencidos + $a_vencer + $pagos, 2, ',', '.') }}</strong></p>
+    <p><strong>Total do período: R$ {{ number_format($vencidos + $a_vencer + $pagos, 2, ',', '.') }}</strong></p>
 </body>
 </html>

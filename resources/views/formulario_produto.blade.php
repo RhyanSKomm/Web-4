@@ -14,7 +14,7 @@
             </div>
 
             <div class="col mb-3">
-                <label for="descricao" class="form-label">Descri�ao</label>
+                <label for="descricao" class="form-label">Descrição</label>
                 <input type="text" class="form-control"
                     id="descricao" name="descricao"
                     value="{{ old('descricao', $produto->descricao) }}">

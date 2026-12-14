@@ -41,7 +41,7 @@ class CompraController extends Controller
     {
         $compra = $request->id == 0 ? new Compra() : Compra::findOrFail($request->id);
         if ($compra->exists && $compra->situacao != 'rascunho') {
-            return back()->with('erro', 'Uma opera�ao finalizada nao pode ser alterada.');
+            return back()->with('erro', 'Uma operação finalizada não pode ser alterada.');
         }
         $compra->documento = $request->documento;
         $compra->fornecedor_id = $request->fornecedor_id;
@@ -70,13 +70,13 @@ class CompraController extends Controller
     {
         $compra = Compra::findOrFail($id);
         if ($compra->situacao != 'rascunho') {
-            return back()->with('erro', 'Uma opera�ao finalizada nao pode ser exclu�da.');
+            return back()->with('erro', 'Uma operação finalizada não pode ser excluída.');
         }
         DB::transaction(function () use ($compra) {
             $compra->itens()->delete();
             $compra->delete();
         });
-        return redirect('compra/listar')->with('sucesso', 'Compra exclu�da.');
+        return redirect('compra/listar')->with('sucesso', 'Compra excluída.');
     }
 
     function itens($id)
@@ -97,7 +97,7 @@ class CompraController extends Controller
         $item = CompraItem::findOrFail($id);
         $compra = Compra::with('fornecedor', 'forma_pagamento', 'itens.produto', 'contas')->findOrFail($item->compra_id);
         if ($compra->situacao != 'rascunho') {
-            return redirect('compra/itens/'.$compra->id)->with('erro', 'Opera�ao j� finalizada.');
+            return redirect('compra/itens/'.$compra->id)->with('erro', 'Operação já finalizada.');
         }
         $produtos = Produto::orderBy('descricao')->get();
         return view('formulario_compra_itens', compact('compra', 'produtos', 'item'));
@@ -112,16 +112,16 @@ class CompraController extends Controller
             'valor_unitario' => ['required', 'numeric', 'min:0', 'max:999999.99', 'decimal:0,2'],
         ], [
             'quantidade.min' => 'Informe pelo menos uma unidade.',
-            'quantidade.integer' => 'A quantidade deve ser um n�mero inteiro.',
-            'produto_id.exists' => 'Selecione um produto v�lido.',
+            'quantidade.integer' => 'A quantidade deve ser um número inteiro.',
+            'produto_id.exists' => 'Selecione um produto válido.',
         ]);
         $compra = Compra::findOrFail($request->compra_id);
         if ($compra->situacao != 'rascunho') {
-            return back()->with('erro', 'Opera�ao j� finalizada.');
+            return back()->with('erro', 'Operação já finalizada.');
         }
         $item = $request->id == 0 ? new CompraItem() : CompraItem::where('compra_id', $compra->id)->findOrFail($request->id);
         if ($compra->itens()->where('produto_id', $request->produto_id)->where('id', '!=', $item->id ?? 0)->exists()) {
-            return back()->withErrors(['produto_id' => 'Esse produto j� est� na opera�ao. Edite a quantidade do item existente.'])->withInput();
+            return back()->withErrors(['produto_id' => 'Esse produto já está na operação. Edite a quantidade do item existente.'])->withInput();
         }
         $produto = Produto::findOrFail($request->produto_id);
         
@@ -143,7 +143,7 @@ class CompraController extends Controller
         $item = CompraItem::findOrFail($id);
         $compra = Compra::findOrFail($item->compra_id);
         if ($compra->situacao != 'rascunho') {
-            return back()->with('erro', 'Opera�ao j� finalizada.');
+            return back()->with('erro', 'Operação já finalizada.');
         }
         DB::transaction(function () use ($item, $compra) {
             $item->delete();
@@ -197,7 +197,7 @@ class CompraController extends Controller
             return true;
         });
         if (!$alterada) {
-            return redirect('compra/itens/'.$id)->with('aviso', 'Essa opera�ao j� estava finalizada.');
+            return redirect('compra/itens/'.$id)->with('aviso', 'Essa operação já estava finalizada.');
         }
         
         return redirect('compra/itens/'.$id)->with('sucesso', 'Compra finalizada. Estoque e contas a pagar atualizados.');

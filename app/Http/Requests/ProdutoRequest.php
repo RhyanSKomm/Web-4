@@ -24,16 +24,16 @@ class ProdutoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'descricao.required' => 'A descri�ao � obrigat�ria.',
-            'descricao.min' => 'A descri�ao deve conter pelo menos 5 caracteres.',
-            'valor_compra.required' => 'O valor de compra � obrigat�rio.',
-            'valor_compra.numeric' => 'O valor de compra deve ser um n�mero.',
-            'valor_compra.min' => 'O valor de compra nao pode ser negativo.',
-            'categoria_id.required' => 'A categoria � obrigat�ria.',
-            'categoria_id.exists' => 'Selecione uma categoria v�lida.',
-            'quantidade_estoque.required' => 'A quantidade em estoque � obrigat�ria.',
-            'quantidade_estoque.integer' => 'A quantidade em estoque deve ser um n�mero inteiro.',
-            'quantidade_estoque.min' => 'A quantidade em estoque nao pode ser negativa.',
+            'descricao.required' => 'A descrição é obrigatória.',
+            'descricao.min' => 'A descrição deve conter pelo menos 5 caracteres.',
+            'valor_compra.required' => 'O valor de compra é obrigatório.',
+            'valor_compra.numeric' => 'O valor de compra deve ser um número.',
+            'valor_compra.min' => 'O valor de compra não pode ser negativo.',
+            'categoria_id.required' => 'A categoria é obrigatória.',
+            'categoria_id.exists' => 'Selecione uma categoria válida.',
+            'quantidade_estoque.required' => 'A quantidade em estoque é obrigatória.',
+            'quantidade_estoque.integer' => 'A quantidade em estoque deve ser um número inteiro.',
+            'quantidade_estoque.min' => 'A quantidade em estoque não pode ser negativa.',
         ];
     }
 }

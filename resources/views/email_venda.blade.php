@@ -3,10 +3,10 @@
 <head><meta charset="utf-8"><title>Dados da venda</title></head>
 <body>
     <h1>Dados da venda {{ $venda->documento }}</h1>
-    <p>Ol�, {{ $venda->cliente->nome }}.</p>
+    <p>Olá, {{ $venda->cliente->nome }}.</p>
     <p>Confira os dados da sua compra realizada em {{ $venda->data->format('d/m/Y') }}.</p>
     <table border="1" cellpadding="8" cellspacing="0">
-        <thead><tr><th>Produto</th><th>Quantidade</th><th>Valor unit�rio</th><th>Total</th></tr></thead>
+        <thead><tr><th>Produto</th><th>Quantidade</th><th>Valor unitário</th><th>Total</th></tr></thead>
         <tbody>
             @foreach ($venda->itens as $item)
                 <tr><td>{{ $item->produto->descricao }}</td><td>{{ $item->quantidade }}</td><td>R$ {{ number_format($item->valor_unitario, 2, ',', '.') }}</td><td>R$ {{ number_format($item->valor_total, 2, ',', '.') }}</td></tr>

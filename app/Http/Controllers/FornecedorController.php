@@ -55,7 +55,7 @@ class FornecedorController extends Controller
     {
         $fornecedor = Fornecedor::findOrFail($id);
         if (Compra::where('fornecedor_id', $id)->exists()) {
-            return back()->with('erro', 'Esse fornecedor est� vinculado a uma compra.');
+            return back()->with('erro', 'Esse fornecedor está vinculado a uma compra.');
         }
         $fornecedor->delete();
 

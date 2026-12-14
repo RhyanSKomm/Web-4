@@ -22,11 +22,11 @@ class FormaPagamentoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'descricao.required' => 'A descri�ao � obrigat�ria.',
-            'descricao.string' => 'A descri�ao deve ser um texto.',
-            'descricao.max' => 'A descri�ao deve conter no m�ximo 255 caracteres.',
-            'numero_parcelas.required' => 'O n�mero de parcelas � obrigat�rio.',
-            'numero_parcelas.integer' => 'O n�mero de parcelas deve ser um n�mero inteiro.',
+            'descricao.required' => 'A descrição é obrigatória.',
+            'descricao.string' => 'A descrição deve ser um texto.',
+            'descricao.max' => 'A descrição deve conter no máximo 255 caracteres.',
+            'numero_parcelas.required' => 'O número de parcelas é obrigatório.',
+            'numero_parcelas.integer' => 'O número de parcelas deve ser um número inteiro.',
             'numero_parcelas.min' => 'Informe pelo menos uma parcela.',
         ];
     }

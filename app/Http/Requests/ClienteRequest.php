@@ -27,15 +27,15 @@ class ClienteRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nome.required' => 'O nome � obrigat�rio.',
-            'documento.required' => 'O documento � obrigat�rio.',
-            'endereco.required' => 'O endere�o � obrigat�rio.',
-            'telefone.required' => 'O telefone � obrigat�rio.',
-            'email.required' => 'O e-mail � obrigat�rio.',
-            'email.email' => 'Informe um e-mail v�lido.',
-            'categoria_id.exists' => 'Selecione uma categoria v�lida.',
-            'arquivo.image' => 'Selecione uma imagem v�lida para a foto.',
-            'arquivo.max' => 'A imagem deve ter no m�ximo 2 MB.',
+            'nome.required' => 'O nome é obrigatório.',
+            'documento.required' => 'O documento é obrigatório.',
+            'endereco.required' => 'O endereço é obrigatório.',
+            'telefone.required' => 'O telefone é obrigatório.',
+            'email.required' => 'O e-mail é obrigatório.',
+            'email.email' => 'Informe um e-mail válido.',
+            'categoria_id.exists' => 'Selecione uma categoria válida.',
+            'arquivo.image' => 'Selecione uma imagem válida para a foto.',
+            'arquivo.max' => 'A imagem deve ter no máximo 2 MB.',
         ];
     }
 }

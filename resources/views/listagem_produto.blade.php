@@ -11,7 +11,7 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Descri�ao</th>
+                <th>Descrição</th>
                 <th>Categoria</th>
                 <th>Valor de compra</th>
                 <th>Valor de venda</th>

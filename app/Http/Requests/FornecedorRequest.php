@@ -25,21 +25,21 @@ class FornecedorRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nome.required' => 'O nome � obrigat�rio.',
+            'nome.required' => 'O nome é obrigatório.',
             'nome.string' => 'O nome deve ser um texto.',
-            'nome.max' => 'O nome deve conter no m�ximo 255 caracteres.',
-            'documento.required' => 'O documento � obrigat�rio.',
+            'nome.max' => 'O nome deve conter no máximo 255 caracteres.',
+            'documento.required' => 'O documento é obrigatório.',
             'documento.string' => 'O documento deve ser um texto.',
-            'documento.max' => 'O documento deve conter no m�ximo 255 caracteres.',
-            'email.required' => 'O e-mail � obrigat�rio.',
-            'email.email' => 'Informe um e-mail v�lido.',
-            'email.max' => 'O e-mail deve conter no m�ximo 255 caracteres.',
-            'endereco.required' => 'O endere�o � obrigat�rio.',
-            'endereco.string' => 'O endere�o deve ser um texto.',
-            'endereco.max' => 'O endere�o deve conter no m�ximo 255 caracteres.',
-            'telefone.required' => 'O telefone � obrigat�rio.',
+            'documento.max' => 'O documento deve conter no máximo 255 caracteres.',
+            'email.required' => 'O e-mail é obrigatório.',
+            'email.email' => 'Informe um e-mail válido.',
+            'email.max' => 'O e-mail deve conter no máximo 255 caracteres.',
+            'endereco.required' => 'O endereço é obrigatório.',
+            'endereco.string' => 'O endereço deve ser um texto.',
+            'endereco.max' => 'O endereço deve conter no máximo 255 caracteres.',
+            'telefone.required' => 'O telefone é obrigatório.',
             'telefone.string' => 'O telefone deve ser um texto.',
-            'telefone.max' => 'O telefone deve conter no m�ximo 255 caracteres.',
+            'telefone.max' => 'O telefone deve conter no máximo 255 caracteres.',
         ];
     }
 }

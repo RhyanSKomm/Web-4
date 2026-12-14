@@ -8,7 +8,7 @@
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover table-sm">
             <thead>
-                <tr><th>ID</th><th>Documento</th><th>Data</th><th>Fornecedor</th><th>Valor</th><th>Situa�ao</th><th>A�oes</th></tr>
+                <tr><th>ID</th><th>Documento</th><th>Data</th><th>Fornecedor</th><th>Valor</th><th>Situação</th><th>Ações</th></tr>
             </thead>
             <tbody>
                 @forelse ($compras as $compra)

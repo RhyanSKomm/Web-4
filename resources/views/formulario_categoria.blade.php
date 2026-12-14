@@ -13,7 +13,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="descricao" class="form-label">Descri�ao</label>
+            <label for="descricao" class="form-label">Descrição</label>
             <input type="text"
                 class="form-control @error('descricao') is-invalid @enderror"
                 id="descricao" name="descricao"

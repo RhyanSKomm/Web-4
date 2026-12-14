@@ -14,7 +14,7 @@
                 <th>Nome</th>
                 <th>Documento</th>
                 <th>E-mail</th>
-                <th>Endere�o</th>
+                <th>Endereço</th>
                 <th>Telefone</th>
                 <th>Editar</th>
                 <th>Excluir</th>

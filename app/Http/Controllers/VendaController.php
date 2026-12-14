@@ -42,7 +42,7 @@ class VendaController extends Controller
     {
         $venda = $request->id == 0 ? new Venda() : Venda::findOrFail($request->id);
         if ($venda->exists && $venda->situacao != 'rascunho') {
-            return back()->with('erro', 'Uma opera�ao finalizada nao pode ser alterada.');
+            return back()->with('erro', 'Uma operação finalizada não pode ser alterada.');
         }
         $venda->documento = $request->documento;
         $venda->cliente_id = $request->cliente_id;
@@ -71,13 +71,13 @@ class VendaController extends Controller
     {
         $venda = Venda::findOrFail($id);
         if ($venda->situacao != 'rascunho') {
-            return back()->with('erro', 'Uma opera�ao finalizada nao pode ser exclu�da.');
+            return back()->with('erro', 'Uma operação finalizada não pode ser excluída.');
         }
         DB::transaction(function () use ($venda) {
             $venda->itens()->delete();
             $venda->delete();
         });
-        return redirect('venda/listar')->with('sucesso', 'Venda exclu�da.');
+        return redirect('venda/listar')->with('sucesso', 'Venda excluída.');
     }
 
     function itens($id)
@@ -98,7 +98,7 @@ class VendaController extends Controller
         $item = VendaItem::findOrFail($id);
         $venda = Venda::with('cliente', 'forma_pagamento', 'itens.produto', 'contas')->findOrFail($item->venda_id);
         if ($venda->situacao != 'rascunho') {
-            return redirect('venda/itens/'.$venda->id)->with('erro', 'Opera�ao j� finalizada.');
+            return redirect('venda/itens/'.$venda->id)->with('erro', 'Operação já finalizada.');
         }
         $produtos = Produto::orderBy('descricao')->get();
         return view('formulario_venda_itens', compact('venda', 'produtos', 'item'));
@@ -113,16 +113,16 @@ class VendaController extends Controller
             
         ], [
             'quantidade.min' => 'Informe pelo menos uma unidade.',
-            'quantidade.integer' => 'A quantidade deve ser um n�mero inteiro.',
-            'produto_id.exists' => 'Selecione um produto v�lido.',
+            'quantidade.integer' => 'A quantidade deve ser um número inteiro.',
+            'produto_id.exists' => 'Selecione um produto válido.',
         ]);
         $venda = Venda::findOrFail($request->venda_id);
         if ($venda->situacao != 'rascunho') {
-            return back()->with('erro', 'Opera�ao j� finalizada.');
+            return back()->with('erro', 'Operação já finalizada.');
         }
         $item = $request->id == 0 ? new VendaItem() : VendaItem::where('venda_id', $venda->id)->findOrFail($request->id);
         if ($venda->itens()->where('produto_id', $request->produto_id)->where('id', '!=', $item->id ?? 0)->exists()) {
-            return back()->withErrors(['produto_id' => 'Esse produto j� est� na opera�ao. Edite a quantidade do item existente.'])->withInput();
+            return back()->withErrors(['produto_id' => 'Esse produto já está na operação. Edite a quantidade do item existente.'])->withInput();
         }
         $produto = Produto::findOrFail($request->produto_id);
         if ($request->quantidade > $produto->quantidade_estoque) {
@@ -146,7 +146,7 @@ class VendaController extends Controller
         $item = VendaItem::findOrFail($id);
         $venda = Venda::findOrFail($item->venda_id);
         if ($venda->situacao != 'rascunho') {
-            return back()->with('erro', 'Opera�ao j� finalizada.');
+            return back()->with('erro', 'Operação já finalizada.');
         }
         DB::transaction(function () use ($item, $venda) {
             $item->delete();
@@ -203,7 +203,7 @@ class VendaController extends Controller
             return true;
         });
         if (!$alterada) {
-            return redirect('venda/itens/'.$id)->with('aviso', 'Essa opera�ao j� estava finalizada.');
+            return redirect('venda/itens/'.$id)->with('aviso', 'Essa operação já estava finalizada.');
         }
         return $this->encaminharEmail($id);
         return redirect('venda/itens/'.$id)->with('sucesso', 'Venda finalizada. Estoque e contas a receber atualizados.');
@@ -226,7 +226,7 @@ class VendaController extends Controller
             $venda->save();
         } catch (\Throwable $erro) {
             report($erro);
-            return redirect('venda/itens/'.$id)->with('aviso', 'A venda est� finalizada, mas o e-mail nao foi enviado. Confira o SMTP e use o botao de reenviar e-mail.');
+            return redirect('venda/itens/'.$id)->with('aviso', 'A venda está finalizada, mas o e-mail não foi enviado. Confira o SMTP e use o botão de reenviar e-mail.');
         }
         $mensagem = config('mail.default') == 'log'
             ? 'Venda finalizada. O e-mail foi registrado no arquivo de e-mails de teste.'
