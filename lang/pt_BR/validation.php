@@ -1,0 +1,42 @@
+<?php
+
+return [
+    'required' => 'O campo :attribute � obrigat�rio.',
+    'string' => 'O campo :attribute deve ser um texto.',
+    'integer' => 'O campo :attribute deve ser um n�mero inteiro.',
+    'numeric' => 'O campo :attribute deve ser um n�mero.',
+    'exists' => 'O valor selecionado em :attribute � inv�lido.',
+    'date' => 'O campo :attribute deve ser uma data v�lida.',
+    'after_or_equal' => 'O campo :attribute deve ser igual ou posterior a :date.',
+    'email' => 'Informe um e-mail v�lido.',
+    'image' => 'O arquivo deve ser uma imagem v�lida.',
+    'decimal' => 'Use no m�ximo :decimal casas decimais em :attribute.',
+    'in' => 'O valor selecionado em :attribute � inv�lido.',
+    'min' => [
+        'numeric' => 'O campo :attribute deve ser pelo menos :min.',
+        'string' => 'O campo :attribute deve ter pelo menos :min caracteres.',
+    ],
+    'max' => [
+        'numeric' => 'O campo :attribute deve ser no m�ximo :max.',
+        'string' => 'O campo :attribute deve ter no m�ximo :max caracteres.',
+        'file' => 'O arquivo deve ter no m�ximo :max KB.',
+    ],
+    'attributes' => [
+        'descricao' => 'descri�ao',
+        'documento' => 'documento',
+        'quantidade' => 'quantidade',
+        'quantidade_estoque' => 'quantidade em estoque',
+        'valor_unitario' => 'valor unit�rio',
+        'valor_compra' => 'valor de compra',
+        'margem_lucro' => 'margem de lucro',
+        'numero_parcelas' => 'n�mero de parcelas',
+        'data_pagamento' => 'data do pagamento',
+        'data_inicio' => 'data inicial',
+        'data_fim' => 'data final',
+        'arquivo' => 'foto',
+        'nome' => 'nome',
+        'email' => 'e-mail',
+        'endereco' => 'endere�o',
+        'telefone' => 'telefone',
+    ],
+];
